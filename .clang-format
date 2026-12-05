@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (c) 2026 Jarkko Sakkinen
+---
+BasedOnStyle: LLVM
+AlignAfterOpenBracket: Align
+AllowShortBlocksOnASingleLine: Never
+AllowShortFunctionsOnASingleLine: None
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+BreakBeforeBraces: Linux
+ColumnLimit: 80
+ContinuationIndentWidth: 8
+DerivePointerAlignment: false
+IndentCaseLabels: false
+IndentWidth: 8
+PointerAlignment: Right
+SortIncludes: Never
+TabWidth: 8
+UseTab: Always
