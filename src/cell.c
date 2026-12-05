@@ -385,7 +385,6 @@ static void finish_teardown(struct cell *cell, int status,
 
 	/* Close the runfd before releasing the ID block. */
 	close_fd(take_fd(&cell->runfd));
-	bpf_lsm_remove(&resources->bpf_lsm, cell->userns_inum);
 	if (cell->id_shape == ID_BLOCK)
 		id_block_release(&resources->id_pool, &cell->id_lease,
 				 !clean_budget);

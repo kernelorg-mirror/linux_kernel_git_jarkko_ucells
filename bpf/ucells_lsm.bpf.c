@@ -7,6 +7,7 @@
 
 #include <linux/bpf.h>
 #include <linux/errno.h>
+#include <linux/sched.h>
 #include <bpf/bpf_helpers.h>
 
 #include "ucells_lsm.h"
@@ -26,6 +27,7 @@
 
 struct ns_common {
 	unsigned int inum;
+	unsigned int ns_type;
 } __attribute__((preserve_access_index));
 
 struct user_namespace {
@@ -138,21 +140,17 @@ int ucells_runfd_alloc(__u64 *ctx)
 }
 
 /*
- * lsm/runfd_free: drop BPF policy entry when the kernel frees struct run.
+ * lsm/namespace_free: drop cell policy when its user namespace is freed.
  */
-SEC("lsm/runfd_free")
-int ucells_runfd_free(__u64 *ctx)
+SEC("lsm/namespace_free")
+int ucells_namespace_free(__u64 *ctx)
 {
-	struct run *run = (struct run *)ctx[0];
-	struct user_namespace *uns;
+	struct ns_common *ns = (struct ns_common *)ctx[0];
 	__u32 inum;
 
-	if (!run)
+	if (!ns || ns->ns_type != CLONE_NEWUSER)
 		return 0;
-	uns = run->user_ns;
-	if (!uns)
-		return 0;
-	inum = uns->ns.inum;
+	inum = ns->inum;
 	bpf_map_delete_elem(&CELL_BY_USERNS, &inum);
 	return 0;
 }

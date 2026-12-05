@@ -3,7 +3,8 @@
 Run Cells v3 programs on Linux.
 
 Requires a kernel with `CONFIG_RUNFD=y`, `NS_SET_IDMAP`, and BPF LSM
-enabled at boot.
+enabled at boot. The BPF policy uses `runfd_alloc`, `runfd_clone`, and
+`namespace_free`.
 
 The Cells v3 syscall numbers are intercepted in the supervised program.
 In particular, slot 473 is `cell_create` there and `runfd` in the kernel.

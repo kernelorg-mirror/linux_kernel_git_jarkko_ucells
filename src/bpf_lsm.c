@@ -102,14 +102,3 @@ int bpf_lsm_upsert(struct bpf_lsm *lsm, uint32_t userns_inum, uint64_t cell_id,
 			       "install BPF LSM policy for user namespace");
 	return 0;
 }
-
-void bpf_lsm_remove(struct bpf_lsm *lsm, uint32_t userns_inum)
-{
-	int ret;
-
-	ret = bpf_map__delete_elem(lsm->skel->maps.CELL_BY_USERNS, &userns_inum,
-				   sizeof(userns_inum), 0);
-	if (ret < 0 && ret != -ENOENT)
-		fprintf(stderr, "ucells: remove BPF policy for userns %u: %s\n",
-			userns_inum, strerror(-ret));
-}

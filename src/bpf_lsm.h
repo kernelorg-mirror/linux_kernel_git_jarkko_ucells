@@ -17,6 +17,5 @@ int bpf_lsm_load(struct bpf_lsm *out);
 void bpf_lsm_destroy(struct bpf_lsm *lsm);
 int bpf_lsm_upsert(struct bpf_lsm *lsm, uint32_t userns_inum, uint64_t cell_id,
 		   uint64_t net_rights, bool no_net, bool single_id);
-void bpf_lsm_remove(struct bpf_lsm *lsm, uint32_t userns_inum);
 
 #endif
