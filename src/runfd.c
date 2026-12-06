@@ -57,9 +57,9 @@ int runfd_set_idmap(int runfd, const struct userns_idmap_extent *uid,
 
 int runfd_bind_fsconfig(int runfd, int fsfd)
 {
-	if (syscall(__NR_fsconfig, fsfd, FSCONFIG_SET_RUN, NULL, NULL, runfd) <
-	    0)
-		return err_ctx(-errno, "fsconfig FSCONFIG_SET_RUN");
+	if (syscall(__NR_fsconfig, fsfd, FSCONFIG_SET_RUNFD, NULL, NULL,
+		    runfd) < 0)
+		return err_ctx(-errno, "fsconfig FSCONFIG_SET_RUNFD");
 	return 0;
 }
 
@@ -103,7 +103,7 @@ int runfd_spawn(int runfd, const struct spawn_plan *plan)
 {
 	int pidfd = -1;
 	struct clone_args args = {
-		.flags = CLONE_INTO_RUN | CLONE_PIDFD | CLONE_INTO_CGROUP |
+		.flags = CLONE_INTO_RUNFD | CLONE_PIDFD | CLONE_INTO_CGROUP |
 			 CLONE_AUTOREAP | CLONE_NNP | CLONE_CLEAR_SIGHAND,
 		.pidfd = (uintptr_t)&pidfd,
 		.cgroup = plan->cgroup_fd,
@@ -127,7 +127,7 @@ int runfd_spawn(int runfd, const struct spawn_plan *plan)
 
 	child = syscall(__NR_clone3, &args, sizeof(args));
 	if (child < 0) {
-		ret = err_ctx(-errno, "clone3 CLONE_INTO_RUN");
+		ret = err_ctx(-errno, "clone3 CLONE_INTO_RUNFD");
 		close_fd(err_pipe[1]);
 		close_fd(err_pipe[0]);
 		goto destroy_boot;
